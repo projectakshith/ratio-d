@@ -7,6 +7,8 @@
     "build": "cross-env NODE_ENV=production next build --webpack",
     "start": "next start",
     "lint": "next lint",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "pages:build": "npx @cloudflare/next-on-pages"
   },
@@ -27,6 +29,7 @@
   },
   "devDependencies": {
     "@cloudflare/next-on-pages": "^1.13.7",
+    "@playwright/test": "^1.66.0",
     "@types/crypto-js": "^4.2.2",
     "@types/node": "^20",
     "@types/react": "^19.2.1",
@@ -36,6 +39,7 @@
     "eslint-config-next": "16.2.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

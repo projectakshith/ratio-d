@@ -82,9 +82,9 @@ export const COLOR_THEMES: ThemeMeta[] = [
     id: "gad",
     name: "Gad",
     deity: "Fortune God",
-    description: "Deep charcoal with slate and silver grays",
+    description: "Deep charcoal & muted grays",
     isDark: true,
-    swatches: ["#1A1A1A", "#A1A1A1", "#C4C4C4"],
+    swatches: ["#1A1A1A", "#2A2A2A", "#6A6A6A"],
   },
   {
     id: "default",
