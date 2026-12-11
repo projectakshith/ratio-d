@@ -329,7 +329,7 @@ export default function DesktopSettings() {
   const creditGroups = Object.keys(groupedCourses).sort((a, b) => Number(b) - Number(a));
 
   const defaultThemes = COLOR_THEMES.filter(t => ["default", "minimalist-dark", "brutalist"].includes(t.id));
-  const namedThemes = COLOR_THEMES.filter(t => !["default", "minimalist-dark", "brutalist", "yam"].includes(t.id));
+  const namedThemes = COLOR_THEMES.filter(t => !["default", "minimalist-dark", "brutalist"].includes(t.id));
 
   const grouped = updateHistory.reduce((acc, item) => {
     const d = new Date(item.timestamp);
@@ -631,6 +631,7 @@ export default function DesktopSettings() {
                       return (
                         <button
                           key={ct.id}
+                          aria-pressed={isActive}
                           onClick={() => handleThemeSelect(ct.id === "brutalist" ? "brutalist" : "minimalist", ct.id)}
                           className={`w-full relative flex items-center gap-4 p-3.5 rounded-[18px] border-[1.5px] transition-all hover:scale-[1.01] active:scale-[0.99] ${
                             isActive
@@ -647,7 +648,7 @@ export default function DesktopSettings() {
                             </span>
                             <span className="text-[11px] text-theme-muted mt-0.5">{ct.description}</span>
                           </div>
-                          <span className={`text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 opacity-60 ${ct.isDark ? "bg-black/30 text-white" : "bg-black/10 text-black"}`}>
+                          <span className="text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 bg-theme-emphasis text-theme-bg">
                             {ct.isDark ? "dark" : "light"}
                           </span>
                           {isActive && <Check size={15} strokeWidth={3} className="text-theme-highlight shrink-0" />}
@@ -670,6 +671,7 @@ export default function DesktopSettings() {
                       return (
                         <button
                           key={ct.id}
+                          aria-pressed={isActive}
                           onClick={() => handleThemeSelect("minimalist", ct.id)}
                           className={`w-full relative flex items-center gap-4 p-3.5 rounded-[18px] border-[1.5px] transition-all hover:scale-[1.01] active:scale-[0.99] ${
                             isActive
@@ -684,7 +686,7 @@ export default function DesktopSettings() {
                             <span className={`text-[13px] font-bold ${isActive ? "text-theme-highlight" : "text-theme-text"}`}>{ct.name}</span>
                             <span className="text-[11px] text-theme-muted mt-0.5">{ct.description}</span>
                           </div>
-                          <span className={`text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 opacity-60 ${ct.isDark ? "bg-black/30 text-white" : "bg-black/10 text-black"}`}>
+                          <span className="text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 bg-theme-emphasis text-theme-bg">
                             {ct.isDark ? "dark" : "light"}
                           </span>
                           {isActive && <Check size={15} strokeWidth={3} className="text-theme-highlight shrink-0" />}

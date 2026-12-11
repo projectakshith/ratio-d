@@ -331,7 +331,7 @@ const SettingsPage = ({
   };
 
   const defaultThemes = COLOR_THEMES.filter(t => ["default", "minimalist-dark", "brutalist"].includes(t.id));
-  const namedThemes = COLOR_THEMES.filter(t => !["default", "minimalist-dark", "brutalist", "yam"].includes(t.id));
+  const namedThemes = COLOR_THEMES.filter(t => !["default", "minimalist-dark", "brutalist"].includes(t.id));
 
   return (
     <>
@@ -679,6 +679,7 @@ const SettingsPage = ({
                         return (
                           <button
                             key={ct.id}
+                            aria-pressed={isActive}
                             onClick={() => {
                               const targetStyle = ct.id === "brutalist" ? "brutalist" : "minimalist";
                               setUiStyle(targetStyle);
@@ -700,7 +701,7 @@ const SettingsPage = ({
                                 {ct.deity}<br />{ct.description}
                               </span>
                             </div>
-                            <span className={`text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 mt-0.5 ${ct.isDark ? "bg-black/30 text-white/70" : "bg-black/10 text-white/70"}`}>
+                            <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 bg-theme-emphasis text-theme-bg">
                               {ct.isDark ? "dark" : "light"}
                             </span>                            
                             {isActive && (
@@ -723,6 +724,7 @@ const SettingsPage = ({
                         return (
                           <button
                             key={ct.id}
+                            aria-pressed={isActive}
                             onClick={() => {
                               setUiStyle("minimalist");
                               setColorTheme(ct.id);
@@ -744,7 +746,7 @@ const SettingsPage = ({
                                 <span className="text-[11px] text-theme-muted leading-tight">{ct.description}</span>
                               </div>
                             </div>
-                            <span className={`text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 mt-0.5 ${ct.isDark ? "bg-black/30 text-white/70" : "bg-black/10 text-white/70"}`}>
+                            <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 bg-theme-emphasis text-theme-bg">
                               {ct.isDark ? "dark" : "light"}
                             </span>                            
                             {isActive && (

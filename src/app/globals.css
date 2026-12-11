@@ -55,84 +55,57 @@ html, body {
 
 :root,
 [data-theme="el"] {
-  --theme-primary:   #8B7355;
-  --theme-secondary: #FF4D4D;
-  --theme-accent:    #C5A572;
-  --theme-bg:        #F5E6D3;
-  --theme-text:      #4A3B2A;
-  --theme-highlight: #C5A572;
+  --theme-primary:   #805600;
+  --theme-secondary: #8F1727;
+  --theme-accent:    #754600;
+  --theme-bg:        #FFF4CF;
+  --theme-text:      #382600;
+  --theme-highlight: #754600;
+  --theme-warning:   #584021;
 }
 
 [data-theme="asherah"] {
-  --theme-primary:   #2E7D32;
-  --theme-secondary: #FF4D4D;
-  --theme-accent:    #FFB74D;
-  --theme-bg:        #FFF9E6;
-  --theme-text:      #1B5E20;
-  --theme-highlight: #FFB74D;
+  --theme-primary:   #285C37;
+  --theme-secondary: #8F1727;
+  --theme-accent:    #24542D;
+  --theme-bg:        #EAF3E4;
+  --theme-text:      #173722;
+  --theme-highlight: #24542D;
+  --theme-warning:   #654613;
 }
 
 [data-theme="baal"] {
-  --theme-primary:   #37474F;
-  --theme-secondary: #FF4D4D;
-  --theme-accent:    #D4AF37;
-  --theme-bg:        #263238;
-  --theme-text:      #ECEFF1;
-  --theme-highlight: #D4AF37;
-}
-
-[data-theme="shapash"] {
-  --theme-primary:   #FFB300;
-  --theme-secondary: #FF4D4D;
-  --theme-accent:    #FFF176;
-  --theme-bg:        #FFF9C4;
-  --theme-text:      #BF360C;
-  --theme-highlight: #FFF176;
+  --theme-primary:   #83ACEA;
+  --theme-secondary: #FFA6AF;
+  --theme-accent:    #ACD9FF;
+  --theme-bg:        #101D35;
+  --theme-text:      #EDF5FF;
+  --theme-highlight: #ACD9FF;
+  --theme-warning:   #F8CA83;
 }
 
 [data-theme="yhwh"] {
-  --theme-primary:   #212121;
-  --theme-secondary: #FF4D4D;
-  --theme-accent:    #BDBDBD;
-  --theme-bg:        #FFFFFF;
-  --theme-text:      #000000;
-  --theme-highlight: #BDBDBD;
+  --theme-primary:   #684A3B;
+  --theme-secondary: #841C2A;
+  --theme-accent:    #623923;
+  --theme-bg:        #ECE0D2;
+  --theme-text:      #302219;
+  --theme-highlight: #623923;
+  --theme-warning:   #5C4319;
 }
 
-[data-theme="lucifer"] {
-  --theme-primary:   #FF4D4D;
-  --theme-secondary: #FF4D4D;
-  --theme-accent:    #FF4D4D;
-  --theme-bg:        #000000;
-  --theme-text:      #FFFFFF;
-  --theme-highlight: #FF4D4D;
+[data-theme="anat"] {
+  --theme-primary:   #F68998;
+  --theme-secondary: #FFD0B0;
+  --theme-accent:    #FF9AA6;
+  --theme-bg:        #2B1016;
+  --theme-text:      #FFF0F1;
+  --theme-highlight: #FF9AA6;
+  --theme-warning:   #F7D88B;
 }
 
-[data-theme="gad"] {
-  --theme-primary:   #2A2A2A;
-  --theme-secondary: #FF4D4D;
-  --theme-accent:    #6A6A6A;
-  --theme-bg:        #1A1A1A;
-  --theme-text:      #AAAAAA;
-  --theme-highlight: #6A6A6A;
-}
-
-[data-theme="gabriel"] {
-  --theme-primary:   #5C6BC0;
-  --theme-secondary: #FF4D4D;
-  --theme-accent:    #C5CAE9;
-  --theme-bg:        #EEF0FF;
-  --theme-text:      #1A237E;
-  --theme-highlight: #7C4DFF;
-}
-
-[data-theme="mot"] {
-  --theme-primary:   #607D8B;
-  --theme-secondary: #FF4D4D;
-  --theme-accent:    #80CBC4;
-  --theme-bg:        #1A1F2E;
-  --theme-text:      #ECEFF1;
-  --theme-highlight: #80CBC4;
+:where([data-theme="el"], [data-theme="asherah"], [data-theme="yhwh"], [data-theme="baal"], [data-theme="anat"]) {
+  --theme-readable-text-strength: 80%;
 }
 
 [data-theme="default"],
@@ -262,9 +235,9 @@ input:-webkit-autofill {
   .text-theme-text      { color: var(--theme-text); }
   .text-theme-bg        { color: var(--theme-bg); }
   .text-theme-highlight { color: var(--theme-highlight); }
-  .text-theme-muted     { color: color-mix(in srgb, var(--theme-text) 50%, transparent); }
-  .text-theme-subtle    { color: color-mix(in srgb, var(--theme-text) 30%, transparent); }
-  .text-theme-faint     { color: color-mix(in srgb, var(--theme-text) 20%, transparent); }
+  .text-theme-muted     { color: color-mix(in srgb, var(--theme-text) var(--theme-readable-text-strength, 50%), transparent); }
+  .text-theme-subtle    { color: color-mix(in srgb, var(--theme-text) var(--theme-readable-text-strength, 30%), transparent); }
+  .text-theme-faint     { color: color-mix(in srgb, var(--theme-text) var(--theme-readable-text-strength, 20%), transparent); }
 
   .border-theme-primary   { border-color: var(--theme-primary); }
   .border-theme-secondary { border-color: var(--theme-secondary); }
@@ -373,4 +346,9 @@ html.lenis, html.lenis body {
   background-image: 
     linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+}
+
+:where([data-theme="el"], [data-theme="asherah"], [data-theme="yhwh"], [data-theme="baal"], [data-theme="anat"]) :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--theme-focus-color, var(--theme-highlight));
+  outline-offset: 2px;
 }

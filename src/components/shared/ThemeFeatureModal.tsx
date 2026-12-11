@@ -9,16 +9,17 @@ import { Haptics } from "@/utils/shared/haptics";
 export default function ThemeFeatureModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, hadRetiredTheme } = useTheme();
   const dragControls = useDragControls();
 
   useEffect(() => {
+    if (hadRetiredTheme) return;
     const hasSeen = localStorage.getItem("ratiod_seen_theme_feature_v9");
     if (!hasSeen) {
       const t = setTimeout(() => setIsOpen(true), 1000);
       return () => clearTimeout(t);
     }
-  }, []);
+  }, [hadRetiredTheme]);
 
   const handleClose = () => {
     setIsOpen(false);
@@ -57,6 +58,7 @@ export default function ThemeFeatureModal() {
     return (
       <motion.button
         key={t.id}
+        aria-pressed={isActive}
         whileTap={{ scale: 0.98 }}
         onClick={() => handleSelectTheme(t.id)}
         className={`w-full py-5 px-5 min-h-[76px] rounded-[22px] border-2 transition-all duration-300 ease-out flex items-center justify-between pointer-events-auto text-left ${
