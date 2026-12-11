@@ -2,7 +2,7 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useTheme } from "@/context/ThemeContext";
-import { COLOR_THEMES, buildTheme } from "@/utils/theme/themeUtils";
+import { COLOR_THEMES, buildTheme, parseTheme } from "@/utils/theme/themeUtils";
 import { Haptics } from "@/utils/shared/haptics";
 
 interface ThemeSelectorProps {
@@ -11,6 +11,7 @@ interface ThemeSelectorProps {
 
 export default function ThemeSelector({ onComplete }: ThemeSelectorProps) {
   const { theme: currentTheme, setTheme } = useTheme();
+  const { colorTheme } = parseTheme(currentTheme);
 
   useEffect(() => {
     const saved = localStorage.getItem("ratiod_theme");
@@ -46,10 +47,11 @@ export default function ThemeSelector({ onComplete }: ThemeSelectorProps) {
     return (
       <motion.button
         key={t.id}
+        aria-pressed={colorTheme === t.id}
         whileTap={{ scale: 0.98 }}
         onClick={() => handleThemePick(t.id)}
-        className={`p-5 rounded-[2rem] border-2 transition-all flex items-center justify-between w-full pointer-events-auto ${
-          currentTheme.includes(t.id)
+        className={`[--theme-focus-color:white] p-5 rounded-[2rem] border-2 transition-all flex items-center justify-between w-full pointer-events-auto ${
+          colorTheme === t.id
             ? "border-white bg-white text-[#0E2A47]"
             : "border-white/10 bg-white/5 text-white"
         }`}

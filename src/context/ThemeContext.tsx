@@ -1,12 +1,14 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
-import { migrateTheme, parseTheme } from "@/utils/theme/themeUtils";
+import RetiredThemeDialog from "@/components/shared/RetiredThemeDialog";
+import { buildTheme, hasRetiredColorTheme, migrateTheme, parseTheme } from "@/utils/theme/themeUtils";
 
 interface ThemeContextType {
   theme: string;
   setTheme: (theme: string) => void;
   uiStyle: "minimalist" | "brutalist";
   isDark: boolean;
+  hadRetiredTheme: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -14,6 +16,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<string>("minimalist_minimalist-dark");
   const [mounted, setMounted] = useState(false);
+  const [hadRetiredTheme, setHadRetiredTheme] = useState(false);
+  const [showRetiredThemeDialog, setShowRetiredThemeDialog] = useState(false);
 
   const updateSystemThemeColor = React.useCallback(() => {
     const bgColor = getComputedStyle(document.documentElement).getPropertyValue('--theme-bg').trim();
@@ -40,6 +44,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const savedRaw = localStorage.getItem("ratiod_theme");
+      const isRetired = hasRetiredColorTheme(savedRaw);
+      setHadRetiredTheme(isRetired);
+      setShowRetiredThemeDialog(isRetired);
       const migrated = migrateTheme(savedRaw);
       setThemeState(migrated);
       const { colorTheme } = parseTheme(migrated);
@@ -55,6 +62,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const setTheme = React.useCallback((newTheme: string) => {
     const migrated = migrateTheme(newTheme);
     setThemeState(migrated);
+    setShowRetiredThemeDialog(false);
     const { colorTheme } = parseTheme(migrated);
     document.documentElement.setAttribute("data-theme", colorTheme);
     updateSystemThemeColor();
@@ -70,14 +78,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     theme,
     setTheme,
     uiStyle,
-    isDark
-  }), [theme, setTheme, uiStyle, isDark]);
+    isDark,
+    hadRetiredTheme
+  }), [theme, setTheme, uiStyle, isDark, hadRetiredTheme]);
 
   if (!mounted) return <div className="h-[100dvh] w-full bg-[#111111]" />;
 
   return (
     <ThemeContext.Provider value={value}>
       {children}
+      {showRetiredThemeDialog && (
+        <RetiredThemeDialog
+          onSelect={(colorTheme) => setTheme(buildTheme(uiStyle, colorTheme))}
+          onDismiss={() => setShowRetiredThemeDialog(false)}
+        />
+      )}
     </ThemeContext.Provider>
   );
 }

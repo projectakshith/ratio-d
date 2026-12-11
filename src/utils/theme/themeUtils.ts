@@ -1,22 +1,32 @@
 export type ColorTheme =
   | "el"
   | "asherah"
-  | "baal"
-  | "shapash"
   | "yhwh"
-  | "lucifer"
+  | "baal"
+  | "anat"
   | "gad"
-  | "gabriel"
-  | "mot"
   | "default"
   | "minimalist-dark"
   | "brutalist"
-  | "yam"
   | "gojo"
   | "eren"
   | "steve";
 
 export type UiStyle = "minimalist" | "brutalist";
+
+const RETIRED_COLOR_THEMES = new Set([
+  "shapash",
+  "lucifer",
+  "gabriel",
+  "mot",
+  "yam",
+]);
+
+export function hasRetiredColorTheme(savedTheme: string | null): boolean {
+  if (!savedTheme) return false;
+  const colorId = savedTheme.replace(/^(minimalist|brutalist)_/, "");
+  return RETIRED_COLOR_THEMES.has(colorId);
+}
 
 export interface ThemeMeta {
   id: ColorTheme;
@@ -31,74 +41,50 @@ export const COLOR_THEMES: ThemeMeta[] = [
   {
     id: "el",
     name: "El",
-    deity: "Egyptian",
-    description: "Warm earthy browns & tans",
+    deity: "Canaanite",
+    description: "Golden parchment with amber and antique gold",
     isDark: false,
-    swatches: ["#F5E6D3", "#8B7355", "#C5A572"],
+    swatches: ["#FFF4CF", "#805600", "#754600"],
   },
   {
     id: "asherah",
     name: "Asherah",
     deity: "Canaanite",
-    description: "Soft pinks & forest greens",
+    description: "Pale sage with forest and leaf greens",
     isDark: false,
-    swatches: ["#FFF9E6", "#2E7D32", "#FFB74D"],
+    swatches: ["#EAF3E4", "#285C37", "#24542D"],
+  },
+  {
+    id: "yhwh",
+    name: "YHWH",
+    deity: "Abstract",
+    description: "Sandstone with clay and chestnut browns",
+    isDark: false,
+    swatches: ["#ECE0D2", "#684A3B", "#623923"],
   },
   {
     id: "baal",
     name: "Baal",
     deity: "Storm God",
-    description: "Dark stormy with gold",
+    description: "Midnight blue with storm blue and icy lightning",
     isDark: true,
-    swatches: ["#263238", "#37474F", "#D4AF37"],
+    swatches: ["#101D35", "#83ACEA", "#ACD9FF"],
   },
   {
-    id: "shapash",
-    name: "Shapash",
-    deity: "Sun Goddess",
-    description: "Warm golden & amber",
-    isDark: false,
-    swatches: ["#FFF9C4", "#FFB300", "#FFF176"],
-  },
-  {
-    id: "yhwh",
-    name: "Yhwh",
-    deity: "Abstract",
-    description: "Pure minimal black & white",
-    isDark: false,
-    swatches: ["#FFFFFF", "#212121", "#BDBDBD"],
-  },
-  {
-    id: "lucifer",
-    name: "Lucifer",
-    deity: "Light Bearer",
-    description: "Abyss dark with blood red",
+    id: "anat",
+    name: "Anat",
+    deity: "War Goddess",
+    description: "Deep oxblood with crimson and scarlet",
     isDark: true,
-    swatches: ["#0D0D0D", "#1A1A1A", "#FF4444"],
+    swatches: ["#2B1016", "#F68998", "#FF9AA6"],
   },
   {
     id: "gad",
     name: "Gad",
     deity: "Fortune God",
-    description: "Deep charcoal & muted grays",
+    description: "Deep charcoal with slate and silver grays",
     isDark: true,
-    swatches: ["#1A1A1A", "#2A2A2A", "#6A6A6A"],
-  },
-  {
-    id: "gabriel",
-    name: "Gabriel",
-    deity: "Archangel",
-    description: "Celestial blues & purples",
-    isDark: false,
-    swatches: ["#EEF0FF", "#5C6BC0", "#7C4DFF"],
-  },
-  {
-    id: "mot",
-    name: "Mot",
-    deity: "Death God",
-    description: "Deep teal darkness",
-    isDark: true,
-    swatches: ["#1A1F2E", "#607D8B", "#80CBC4"],
+    swatches: ["#1A1A1A", "#A1A1A1", "#C4C4C4"],
   },
   {
     id: "default",
@@ -123,14 +109,6 @@ export const COLOR_THEMES: ThemeMeta[] = [
     description: "Deep black with neon yellow",
     isDark: true,
     swatches: ["#050505", "#3b82f6", "#ceff1c"],
-  },
-  {
-    id: "yam",
-    name: "Yam",
-    deity: "River God",
-    description: "Minimal white with stark lines",
-    isDark: false,
-    swatches: ["#FFFFFF", "#000000", "#333333"],
   },
   {
     id: "gojo",
@@ -160,9 +138,8 @@ export const COLOR_THEMES: ThemeMeta[] = [
 
 export const DARK_COLOR_THEMES = new Set<ColorTheme>([
   "baal",
-  "lucifer",
+  "anat",
   "gad",
-  "mot",
   "minimalist-dark",
   "brutalist",
   "gojo",
@@ -193,6 +170,7 @@ export function buildTheme(
 
 export function migrateTheme(raw: string | null): string {
   if (!raw) return "minimalist_minimalist-dark";
+  if (raw === "gad") return buildTheme("minimalist", "gad");
   if (raw === "brutalist") return "brutalist_brutalist";
   if (raw === "minimalist_dark") return "minimalist_minimalist-dark";
   if (raw === "minimalist_light") return "minimalist_default";
