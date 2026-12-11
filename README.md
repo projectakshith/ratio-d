@@ -1,3 +1,4 @@
+**Work in progress — `tailwind-trimming`.** The main web app is moving repeated Tailwind styles into SCSS modules, starting with theme pickers, the shell, dashboard, timetable, and calendar. Apple-sized and 1920×1200 viewport checks cover the first batch. In-app emoji use the bundled Noto Color Emoji font.
 
 <img width="1867" height="369" alt="image" src="https://github.com/user-attachments/assets/cf152291-6290-431a-bf97-448f42a21586" />
 
@@ -83,10 +84,6 @@ the worker sits between the frontend and all backends. it adds a cryptographic s
 | hosting | Cloudflare Pages + Render |
 | pwa | Workbox via `@ducanh2912/next-pwa` |
 | auth | Web Crypto API, AES-GCM, IndexedDB |
-
-## branch status
-
-`tailwind-trimming` is a work in progress. The main web app is moving repeated Tailwind styles into SCSS modules, starting with theme pickers, the shell, dashboard, timetable, and calendar. Apple-sized and 1920×1200 viewport checks cover the first batch. In-app emoji use the bundled Noto Color Emoji font.
 
 ---
 
