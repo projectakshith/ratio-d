@@ -4,6 +4,7 @@ export type ColorTheme =
   | "yhwh"
   | "baal"
   | "anat"
+  | "gad"
   | "default"
   | "minimalist-dark"
   | "brutalist"
@@ -16,7 +17,6 @@ export type UiStyle = "minimalist" | "brutalist";
 const RETIRED_COLOR_THEMES = new Set([
   "shapash",
   "lucifer",
-  "gad",
   "gabriel",
   "mot",
   "yam",
@@ -79,6 +79,14 @@ export const COLOR_THEMES: ThemeMeta[] = [
     swatches: ["#2B1016", "#F68998", "#FF9AA6"],
   },
   {
+    id: "gad",
+    name: "Gad",
+    deity: "Fortune God",
+    description: "Deep charcoal with slate and silver grays",
+    isDark: true,
+    swatches: ["#1A1A1A", "#A1A1A1", "#C4C4C4"],
+  },
+  {
     id: "default",
     name: "Default Light",
     deity: "Classic Minimal",
@@ -131,6 +139,7 @@ export const COLOR_THEMES: ThemeMeta[] = [
 export const DARK_COLOR_THEMES = new Set<ColorTheme>([
   "baal",
   "anat",
+  "gad",
   "minimalist-dark",
   "brutalist",
   "gojo",
@@ -161,6 +170,7 @@ export function buildTheme(
 
 export function migrateTheme(raw: string | null): string {
   if (!raw) return "minimalist_minimalist-dark";
+  if (raw === "gad") return buildTheme("minimalist", "gad");
   if (raw === "brutalist") return "brutalist_brutalist";
   if (raw === "minimalist_dark") return "minimalist_minimalist-dark";
   if (raw === "minimalist_light") return "minimalist_default";

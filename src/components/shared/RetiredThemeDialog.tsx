@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef } from "react";
 import { COLOR_THEMES, type ColorTheme } from "@/utils/theme/themeUtils";
 
-const replacementIds = new Set<ColorTheme>(["el", "asherah", "yhwh", "baal", "anat"]);
+const replacementIds = new Set<ColorTheme>(["el", "asherah", "yhwh", "baal", "anat", "gad"]);
 const replacements = COLOR_THEMES.filter((theme) => replacementIds.has(theme.id));
 
 interface RetiredThemeDialogProps {

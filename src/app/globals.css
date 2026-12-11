@@ -104,7 +104,17 @@ html, body {
   --theme-warning:   #F7D88B;
 }
 
-:where([data-theme="el"], [data-theme="asherah"], [data-theme="yhwh"], [data-theme="baal"], [data-theme="anat"]) {
+[data-theme="gad"] {
+  --theme-primary:   #A1A1A1;
+  --theme-secondary: #FFA6AF;
+  --theme-accent:    #C4C4C4;
+  --theme-bg:        #1A1A1A;
+  --theme-text:      #EEEEEE;
+  --theme-highlight: #C4C4C4;
+  --theme-warning:   #EAC482;
+}
+
+:where([data-theme="el"], [data-theme="asherah"], [data-theme="yhwh"], [data-theme="baal"], [data-theme="anat"], [data-theme="gad"]) {
   --theme-readable-text-strength: 80%;
 }
 
@@ -348,7 +358,7 @@ html.lenis, html.lenis body {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
 }
 
-:where([data-theme="el"], [data-theme="asherah"], [data-theme="yhwh"], [data-theme="baal"], [data-theme="anat"]) :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+:where([data-theme="el"], [data-theme="asherah"], [data-theme="yhwh"], [data-theme="baal"], [data-theme="anat"], [data-theme="gad"]) :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--theme-focus-color, var(--theme-highlight));
   outline-offset: 2px;
 }
