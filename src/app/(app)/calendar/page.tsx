@@ -1,4 +1,6 @@
 "use client";
+
+import styles from "../AppShell.module.scss";
 import React from "react";
 import dynamic from "next/dynamic";
 import { useApp } from "@/context/AppContext";
@@ -8,15 +10,15 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 const CalendarMinimalist = dynamic(
   () => import("@/components/themes/minimalist/calendar/Calendar"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 const CalendarBrutalist = dynamic(
   () => import("@/components/themes/brutalist/calendar/Calendar"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 const DesktopCalendar = dynamic(
   () => import("@/components/desktop/calendar/Calendar"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 
 export default function CalendarPage() {
@@ -25,7 +27,7 @@ export default function CalendarPage() {
   const academia = useAcademiaData(userData as any);
   const isMobile = useIsMobile();
 
-  if (isMobile === undefined) return <div className="h-full w-full bg-theme-bg" />;
+  if (isMobile === undefined) return <div className={styles.placeholder} data-theme-surface />;
 
   if (!isMobile) {
     return <DesktopCalendar />;

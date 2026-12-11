@@ -1,4 +1,6 @@
 "use client";
+import Emoji from "@/components/shared/emoji/Emoji";
+import styles from "@/components/shared/academic/Dashboard.module.scss";
 import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -295,12 +297,12 @@ export default function DesktopDashboard() {
 
   return (
     <>
-      <div className="flex-1 flex flex-row overflow-hidden relative h-full">
+      <div className={styles.desktop} data-academic-page="dashboard">
         <motion.div
           initial={{ width: 520 }}
           animate={{ width: showExtraSlots ? 750 : 520 }}
           transition={{ type: "spring", damping: 25, stiffness: 120 }}
-          className="shrink-0 flex flex-col p-6 overflow-y-auto no-scrollbar border-r border-theme-border h-full"
+          className={`${styles.schedulePanel} no-scrollbar`}
         >
           <header className="flex justify-between items-center mb-5">
             <div className="flex items-center gap-3">
@@ -352,9 +354,7 @@ export default function DesktopDashboard() {
             >
               <div className="flex items-center gap-3">
                 {isHoliday && (
-                  <span className="shrink-0" style={{ fontSize: "14px" }}>
-                    😎
-                  </span>
+                  <Emoji className="shrink-0" style={{ fontSize: "14px" }}>😎</Emoji>
                 )}
                 <span
                   className={`text-[11px] font-bold lowercase tracking-wide ${isHoliday ? "status-text-safe" : "text-theme-muted"}`}
@@ -467,55 +467,20 @@ export default function DesktopDashboard() {
               </motion.div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 mb-0 max-w-full shrink-0 mt-auto">
-              <div className="bg-theme-surface/30 border border-theme-border rounded-[20px] p-3.5 flex flex-col justify-between">
-                <span
-                  className="text-theme-muted text-[7px] font-bold uppercase tracking-[0.2em] mb-2"
-                  style={{ fontFamily: "var(--font-afacad)" }}
-                >
-                  starts
-                </span>
-                <h4
-                  className="text-theme-text text-[14px] font-black tracking-tight"
-                  style={{ fontFamily: "var(--font-montserrat)" }}
-                >
-                  {(standardGrid.find((s) => s.active) as any)?.time?.split("-")[0] ||
-                    "--:--"}
-                </h4>
+            <dl className={styles.metrics}>
+              <div className={styles.metric}>
+                <dt>starts</dt>
+                <dd>{(standardGrid.find((slot) => slot.active) as any)?.time?.split("-")[0] || "--:--"}</dd>
               </div>
-              <div className="bg-theme-surface/30 border border-theme-border rounded-[20px] p-3.5 flex flex-col justify-between">
-                <span
-                  className="text-theme-muted text-[7px] font-bold uppercase tracking-[0.2em] mb-2"
-                  style={{ fontFamily: "var(--font-afacad)" }}
-                >
-                  ends
-                </span>
-                <h4
-                  className="text-theme-text text-[14px] font-black tracking-tight"
-                  style={{ fontFamily: "var(--font-montserrat)" }}
-                >
-                  {([...standardGrid]
-                    .reverse()
-                    .find((s) => s.active) as any)
-                    ?.time?.split("-")[1] || "--:--"}
-                </h4>
+              <div className={styles.metric}>
+                <dt>ends</dt>
+                <dd>{([...standardGrid].reverse().find((slot) => slot.active) as any)?.time?.split("-")[1] || "--:--"}</dd>
               </div>
-              <div className="bg-theme-surface/30 border border-theme-border rounded-[20px] p-3.5 flex flex-col justify-between">
-                <span
-                  className="text-theme-muted text-[7px] font-bold uppercase tracking-[0.2em] mb-2"
-                  style={{ fontFamily: "var(--font-afacad)" }}
-                >
-                  total
-                </span>
-                <h4
-                  className="text-theme-text text-[14px] font-black tracking-tight"
-                  style={{ fontFamily: "var(--font-montserrat)" }}
-                >
-                  {standardGrid.filter((s) => s.active).length +
-                    extraGrid.length}
-                </h4>
+              <div className={styles.metric}>
+                <dt>total</dt>
+                <dd>{standardGrid.filter((slot) => slot.active).length + extraGrid.length}</dd>
               </div>
-            </div>
+            </dl>
           </div>
         </motion.div>
 

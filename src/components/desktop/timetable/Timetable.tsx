@@ -1,4 +1,5 @@
 "use client";
+import styles from "@/components/shared/academic/Timetable.module.scss";
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useApp } from "@/context/AppContext";
@@ -375,8 +376,8 @@ export default function DesktopTimetable() {
   const isUpcomingLabel = (selectedDay !== currentDayOrder) || isHoliday || isTodayFinished;
 
   return (
-    <div className="h-full w-full flex flex-col bg-theme-bg overflow-hidden relative">
-      <div ref={timetableRef} className="flex-1 relative min-h-0 bg-theme-bg overflow-hidden pb-12">
+    <div className={styles.desktop} data-theme-surface data-academic-page="timetable">
+      <div ref={timetableRef} className={styles.desktopContent} data-theme-surface>
         <AnimatePresence mode="popLayout">
           {view === "full" ? (
             <motion.div 
@@ -457,7 +458,7 @@ export default function DesktopTimetable() {
                     {(activeHeroTime || (nextUpSlot && nextUpSlot.time)) && (
                       <>
                         <div className="flex flex-col">
-                          <span className="text-theme-muted text-[9px] font-bold uppercase tracking-[0.4em] mb-2" style={{ fontFamily: 'var(--font-afacad)' }}>timing</span>
+                          <span className={styles.detailLabel}>timing</span>
                           <span className="text-xl font-black uppercase text-theme-highlight whitespace-nowrap" style={{ fontFamily: 'var(--font-montserrat)' }}>
                             {activeHeroTime || (nextUpSlot && nextUpSlot.time)}
                           </span>
@@ -466,14 +467,14 @@ export default function DesktopTimetable() {
                       </>
                     )}
                     <div className="flex flex-col">
-                      <span className="text-theme-muted text-[9px] font-bold uppercase tracking-[0.4em] mb-2" style={{ fontFamily: 'var(--font-afacad)' }}>location</span>
+                      <span className={styles.detailLabel}>location</span>
                       <span className="text-xl font-black lowercase text-theme-text opacity-70" style={{ fontFamily: 'var(--font-montserrat)' }}>
                         {(activeHeroSlot?.room || nextUpSlot?.room || "anywhere").toLowerCase()}
                       </span>
                     </div>
                     <div className="w-[1px] h-10 bg-theme-border" />
                     <div className="flex flex-col">
-                      <span className="text-theme-muted text-[9px] font-bold uppercase tracking-[0.4em] mb-2" style={{ fontFamily: 'var(--font-afacad)' }}>faculty</span>
+                      <span className={styles.detailLabel}>faculty</span>
                       <span className="text-xl font-black lowercase text-theme-text opacity-70" style={{ fontFamily: 'var(--font-montserrat)' }}>
                         {(activeHeroSlot?.faculty || nextUpSlot?.faculty || "Nobody").split('(')[0].trim()}
                       </span>

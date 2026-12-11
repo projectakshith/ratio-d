@@ -1,4 +1,5 @@
 "use client";
+import Emoji from "@/components/shared/emoji/Emoji";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useApp } from "@/context/AppContext";
@@ -430,7 +431,7 @@ export default function AppWrapper({ children }: { children: React.ReactNode }) 
               className="fixed bottom-0 left-0 right-0 max-w-xl mx-auto bg-theme-bg border-t border-theme-border rounded-t-[32px] p-6 pb-12 z-[10003] shadow-2xl pointer-events-auto text-center"
             >
               <div className="w-12 h-1.5 bg-theme-text-10 rounded-full mx-auto mb-6 shrink-0" />
-              <div className="text-5xl mb-4">🛜</div>
+              <div className="text-5xl mb-4"><Emoji>🛜</Emoji></div>
               <h3 
                 className="text-lg font-black uppercase tracking-widest text-theme-text mb-2"
                 style={{ fontFamily: 'var(--font-montserrat)' }}

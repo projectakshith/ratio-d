@@ -189,7 +189,7 @@ html, body {
 }
 
 [data-theme="steve"] body,
-[data-theme="steve"] span,
+[data-theme="steve"] span:not([data-emoji]),
 [data-theme="steve"] div,
 [data-theme="steve"] p,
 [data-theme="steve"] h1,

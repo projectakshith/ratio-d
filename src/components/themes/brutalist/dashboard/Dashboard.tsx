@@ -1,4 +1,6 @@
 "use client";
+import Emoji from "@/components/shared/emoji/Emoji";
+import styles from "@/components/shared/academic/Dashboard.module.scss";
 import React, { useState, useRef, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, LayoutGroup, animate } from "framer-motion";
@@ -207,7 +209,7 @@ const HomeDashboard = ({
       : { top: nextSubject, bottom: "" };
 
   return (
-    <div className="h-full w-full bg-[#050505] relative overflow-hidden">
+    <div className={styles.brutalist} data-academic-page="dashboard">
       <motion.div 
         initial={{ y: "-100%" }}
         animate={{ y: 0 }}
@@ -340,11 +342,13 @@ const HomeDashboard = ({
                       className="bg-black text-white px-3 py-2 rounded-xl text-[10px] md:text-[11px] font-bold lowercase border border-black/5 flex-shrink-0"
                       style={{ fontFamily: "Aonic" }}
                     >
-                      {isHoliday
-                        ? "🌴 holiday today"
-                        : timeStatus?.currentClass
-                        ? `⭐ current: ${timeStatus.currentClass.course}${timeStatus.currentClass.type === "lab" ? " (P)" : ""}`
-                        : "☕ currently free"}
+                      {isHoliday ? (
+                        <><Emoji>🌴</Emoji> holiday today</>
+                      ) : timeStatus?.currentClass ? (
+                        <><Emoji>⭐</Emoji> current: {timeStatus.currentClass.course}{timeStatus.currentClass.type === "lab" ? " (P)" : ""}</>
+                      ) : (
+                        <><Emoji>☕</Emoji> currently free</>
+                      )}
                       {currentClassCancelled && (
                         <>
                           <span className="mt-1 block text-center">{timeStatus.currentClass.time}</span>
@@ -357,7 +361,7 @@ const HomeDashboard = ({
                         className="bg-black/5 px-3 py-2 rounded-xl text-[10px] md:text-[11px] font-bold lowercase text-black/60 border border-black/5 flex-shrink-0"
                         style={{ fontFamily: "Aonic" }}
                       >
-                        📍 {timeStatus.currentClass.room}
+                        <Emoji label="Room">📍</Emoji> {timeStatus.currentClass.room}
                       </div>
                     )}
                     {!isHoliday && timeStatus?.nextClass && (
@@ -365,7 +369,7 @@ const HomeDashboard = ({
                         className="bg-black/5 px-3 py-2 rounded-xl text-[10px] md:text-[11px] font-bold lowercase text-black/60 border border-black/5 flex-shrink-0"
                         style={{ fontFamily: "Aonic" }}
                       >
-                        ⏰ {timeStatus.nextClass.time}{timeStatus.nextClass.type === "lab" ? " (P)" : ""}
+                        <Emoji label="Next class">⏰</Emoji> {timeStatus.nextClass.time}{timeStatus.nextClass.type === "lab" ? " (P)" : ""}
                         {nextClassCancelled && <span aria-label="Cancelled" className="mt-1 block text-center">(cancelled)</span>}
                       </div>
                     )}
@@ -374,7 +378,7 @@ const HomeDashboard = ({
                         className="bg-[#ceff1c] text-black px-3 py-2 rounded-xl text-[10px] md:text-[11px] font-bold lowercase flex-shrink-0"
                         style={{ fontFamily: "Aonic" }}
                       >
-                        ✨ holiday tomorrow
+                        <Emoji>✨</Emoji> holiday tomorrow
                       </div>
                     )}
                     <button
@@ -385,7 +389,7 @@ const HomeDashboard = ({
                       className="bg-black text-white hover:bg-black/85 px-3 py-2 rounded-xl text-[10px] md:text-[11px] font-black lowercase flex-shrink-0 flex items-center gap-1.5 active:scale-95 transition-all border border-black shadow-sm"
                       style={{ fontFamily: "Aonic" }}
                     >
-                      <span>🍴</span>
+                      <Emoji>🍴</Emoji>
                       <span>mess: {messSummary.meal}</span>
                     </button>
                     <button 

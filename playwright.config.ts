@@ -13,7 +13,7 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    { name: "mobile", testIgnore: "**/academic-viewports.spec.ts", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
     command: "bun --bun next dev --turbopack --hostname 127.0.0.1 --port 9016",

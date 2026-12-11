@@ -1,3 +1,4 @@
+import "@fontsource/noto-color-emoji";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Afacad, Montserrat } from "next/font/google";
 import localFont from "next/font/local";

@@ -1,4 +1,7 @@
 "use client";
+
+import { ThemeSwatches } from "@/components/shared/theme-picker/ThemeOption";
+import pickerStyles from "@/components/shared/theme-picker/ThemeOption.module.scss";
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useTheme } from "@/context/ThemeContext";
@@ -50,11 +53,7 @@ export default function ThemeSelector({ onComplete }: ThemeSelectorProps) {
         aria-pressed={colorTheme === t.id}
         whileTap={{ scale: 0.98 }}
         onClick={() => handleThemePick(t.id)}
-        className={`[--theme-focus-color:white] p-5 rounded-[2rem] border-2 transition-all flex items-center justify-between w-full pointer-events-auto ${
-          colorTheme === t.id
-            ? "border-white bg-white text-[#0E2A47]"
-            : "border-white/10 bg-white/5 text-white"
-        }`}
+        className={pickerStyles.onboardingOption}
       >
         <div className="flex flex-col items-start gap-1">
           <span className="font-black text-sm uppercase tracking-wider">
@@ -66,15 +65,7 @@ export default function ThemeSelector({ onComplete }: ThemeSelectorProps) {
             </span>
           </div>
         </div>
-        <div className="flex gap-1.5 bg-black/20 p-2 rounded-full">
-          {t.swatches.map((s: string, i: number) => (
-            <div
-              key={i}
-              className="w-2.5 h-2.5 rounded-full border border-white/10"
-              style={{ backgroundColor: s }}
-            />
-          ))}
-        </div>
+        <ThemeSwatches colors={t.swatches} variant="onboarding" />
       </motion.button>
     );
   };

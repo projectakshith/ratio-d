@@ -1,0 +1,52 @@
+.desktop,
+.brutalist {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+}
+
+.desktop {
+  height: 100%;
+  background: var(--theme-bg);
+}
+
+.brutalist {
+  height: 100dvh;
+  background: #050505;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.mobile {
+  position: absolute;
+  inset: 0;
+}
+
+.desktopContent {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 3rem;
+  background: var(--theme-bg);
+}
+
+.mobileScroll {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 2.5rem clamp(1rem, 5.6vw, 1.5rem) calc(280px + env(safe-area-inset-bottom));
+}
+
+.detailLabel {
+  margin-bottom: .5rem;
+  color: color-mix(in srgb, var(--theme-text) var(--theme-readable-text-strength, 50%), transparent);
+  font: 700 .5625rem/1.5 var(--font-afacad);
+  letter-spacing: .4em;
+  text-transform: uppercase;
+}

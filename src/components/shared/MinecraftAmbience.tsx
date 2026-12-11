@@ -77,6 +77,7 @@ export default function MinecraftAmbience() {
           [data-theme="steve"] .bg-theme-bg,
           [data-theme="steve"] .bg-theme-card,
           [data-theme="steve"] .bg-theme-surface,
+          [data-theme="steve"] [data-theme-surface],
           [data-theme="steve"] main {
             background-color: transparent !important;
           }

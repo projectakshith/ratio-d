@@ -1,4 +1,6 @@
 "use client";
+
+import ThemeOption from "@/components/shared/theme-picker/ThemeOption";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
 import {
@@ -673,43 +675,22 @@ const SettingsPage = ({
                       Default Presets
                     </p>
                     <div className="grid grid-cols-1 gap-2">
-                      {defaultThemes.map((ct) => {
-                        const isActive = colorTheme === ct.id;
-                        const [bgSwatch, primarySwatch, hlSwatch] = ct.swatches;
-                        return (
-                          <button
-                            key={ct.id}
-                            aria-pressed={isActive}
-                            onClick={() => {
-                              const targetStyle = ct.id === "brutalist" ? "brutalist" : "minimalist";
-                              setUiStyle(targetStyle);
-                              setColorTheme(ct.id);
-                              handleThemeApply(targetStyle, ct.id);
-                            }}
-                            className={`w-full relative flex items-start gap-4 p-3.5 rounded-2xl border-[1.5px] transition-all active:scale-[0.98] ${isActive ? "border-theme-highlight bg-theme-highlight/10" : "border-theme-border bg-theme-surface"}`}
-                          >
-                            <div className="flex gap-1 shrink-0 mt-0.5">
-                              {[bgSwatch, primarySwatch, hlSwatch].map((s, i) => (
-                                <div key={i} className="w-6 h-6 rounded-full border border-black/10" style={{ backgroundColor: s }} />
-                              ))}
-                            </div>
-                            <div className="flex flex-col items-start min-w-0 flex-1 text-left">
-                              <span className={`text-[15px] font-bold leading-tight ${isActive ? "text-theme-highlight" : "text-theme-text"}`}>
-                                {ct.name} {ct.id !== "brutalist" ? "(minimalist)" : ""}
-                              </span>
-                              <span className="text-[11px] text-theme-muted leading-snug mt-0.5">
-                                {ct.deity}<br />{ct.description}
-                              </span>
-                            </div>
-                            <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 bg-theme-emphasis text-theme-bg">
-                              {ct.isDark ? "dark" : "light"}
-                            </span>                            
-                            {isActive && (
-                              <Check className="text-theme-highlight absolute bottom-3.5 right-3.5" size={18} strokeWidth={3} />
-                            )}
-                          </button>
-                        );
-                      })}
+                      {defaultThemes.map((ct) => (
+                        <ThemeOption
+                          key={ct.id}
+                          theme={ct}
+                          variant="mobile"
+                          selected={colorTheme === ct.id}
+                          label={ct.id === "brutalist" ? ct.name : `${ct.name} (minimalist)`}
+                          description={<>{ct.deity}<br />{ct.description}</>}
+                          onSelect={() => {
+                            const targetStyle = ct.id === "brutalist" ? "brutalist" : "minimalist";
+                            setUiStyle(targetStyle);
+                            setColorTheme(ct.id);
+                            handleThemeApply(targetStyle, ct.id);
+                          }}
+                        />
+                      ))}
                     </div>
                   </motion.div>
 
@@ -718,43 +699,21 @@ const SettingsPage = ({
                       Named Collections (Minimalist)
                     </p>
                     <div className="grid grid-cols-1 gap-2">
-                      {namedThemes.map((ct) => {
-                        const isActive = colorTheme === ct.id;
-                        const [bgSwatch, primarySwatch, hlSwatch] = ct.swatches;
-                        return (
-                          <button
-                            key={ct.id}
-                            aria-pressed={isActive}
-                            onClick={() => {
-                              setUiStyle("minimalist");
-                              setColorTheme(ct.id);
-                              handleThemeApply("minimalist", ct.id);
-                            }}
-                            className={`w-full relative flex items-start gap-4 p-3.5 rounded-2xl border-[1.5px] transition-all active:scale-[0.98] ${isActive ? "border-theme-highlight bg-theme-highlight/10" : "border-theme-border bg-theme-surface"}`}
-                          >
-                            <div className="flex gap-1 shrink-0 mt-0.5">
-                              {[bgSwatch, primarySwatch, hlSwatch].map((s, i) => (
-                                <div key={i} className="w-6 h-6 rounded-full border border-black/10" style={{ backgroundColor: s }} />
-                              ))}
-                            </div>
-                            <div className="flex flex-col items-start min-w-0 flex-1 text-left">
-                              <span className={`text-[15px] font-bold leading-tight ${isActive ? "text-theme-highlight" : "text-theme-text"}`}>
-                                {ct.name}
-                              </span>
-                              <div className="flex flex-col items-start">
-                                <span className="text-[10px] text-theme-muted uppercase tracking-widest">{ct.deity}</span>
-                                <span className="text-[11px] text-theme-muted leading-tight">{ct.description}</span>
-                              </div>
-                            </div>
-                            <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 bg-theme-emphasis text-theme-bg">
-                              {ct.isDark ? "dark" : "light"}
-                            </span>                            
-                            {isActive && (
-                              <Check className="text-theme-highlight absolute bottom-3.5 right-3.5" size={18} strokeWidth={3} />
-                            )}
-                          </button>
-                        );
-                      })}
+                      {namedThemes.map((ct) => (
+                        <ThemeOption
+                          key={ct.id}
+                          theme={ct}
+                          variant="mobile"
+                          selected={colorTheme === ct.id}
+                          description={<>{ct.deity}<br />{ct.description}</>}
+                          onSelect={() => {
+                            const targetStyle = "minimalist";
+                            setUiStyle(targetStyle);
+                            setColorTheme(ct.id);
+                            handleThemeApply(targetStyle, ct.id);
+                          }}
+                        />
+                      ))}
                     </div>
                   </motion.div>
                 </div>

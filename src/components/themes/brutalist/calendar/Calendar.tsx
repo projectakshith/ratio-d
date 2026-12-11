@@ -1,4 +1,5 @@
 "use client";
+import styles from "@/components/shared/academic/Calendar.module.scss";
 import React, { useMemo, memo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
@@ -158,7 +159,7 @@ const CalendarPage = ({ calendarData, academia, data }: any) => {
   }, [display]);
 
   return (
-    <div className="h-full w-full flex flex-col bg-[#f5f6fc] text-[#050505] font-sans relative overflow-hidden touch-pan-y">
+    <div className={styles.brutalist} data-academic-page="calendar">
       <motion.div
         className="w-full relative z-20 shadow-xl overflow-hidden flex flex-col shrink-0"
         initial={false}

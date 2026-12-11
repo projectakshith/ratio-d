@@ -1,4 +1,5 @@
 "use client";
+import styles from "@/components/shared/academic/Calendar.module.scss";
 import React, { useState, useMemo } from "react";
 import { ReactLenis } from "lenis/react";
 import { motion } from "framer-motion";
@@ -175,9 +176,9 @@ export default function DesktopCalendar() {
   };
 
   return (
-    <div className="h-full w-full flex flex-row overflow-hidden relative items-stretch">
-      <div className="flex-[1.4] flex flex-col border-r border-theme-border min-h-0">
-        <header className="px-10 pt-6 pb-3">
+    <div className={styles.desktop} data-academic-page="calendar">
+      <div className={styles.monthPanel}>
+        <header className={styles.monthHeader}>
           <p className="text-theme-muted text-[10px] font-black uppercase tracking-[0.4em] mb-1" style={{ fontFamily: 'var(--font-montserrat)' }}>academic calendar</p>
           <div className="flex items-center justify-between w-full pr-2">
             <div className="flex items-baseline gap-4">
@@ -185,8 +186,8 @@ export default function DesktopCalendar() {
                 {currentDate.toLocaleString('en-US', { month: 'long' }).toLowerCase()} <span className="text-theme-muted font-light">{currentDate.getFullYear()}</span>
               </h1>
               <div className="flex gap-1.5 mb-1">
-                <button onClick={prevMonth} className="p-1.5 rounded-lg text-theme-muted hover:text-theme-text transition-colors"><ChevronLeft size={16} /></button>
-                <button onClick={nextMonth} className="p-1.5 rounded-lg text-theme-muted hover:text-theme-text transition-colors"><ChevronRight size={16} /></button>
+                <button onClick={prevMonth} className={styles.desktopMonthButton}><ChevronLeft size={16} /></button>
+                <button onClick={nextMonth} className={styles.desktopMonthButton}><ChevronRight size={16} /></button>
               </div>
             </div>
             <button 
@@ -199,14 +200,14 @@ export default function DesktopCalendar() {
           </div>
         </header>
 
-        <div className="px-10 py-2.5 grid grid-cols-7 gap-3 border-y border-theme-border bg-theme-surface/10">
+        <div className={styles.weekdays}>
           {['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].map(d => (
             <span key={d} className="text-center text-[10px] font-black uppercase tracking-[0.3em] text-theme-muted" style={{ fontFamily: 'var(--font-montserrat)' }}>{d}</span>
           ))}
         </div>
 
-        <div data-lenis-prevent className="flex-1 overflow-y-auto no-scrollbar px-10 pb-10 pt-4 flex items-start justify-center">
-          <div className="grid grid-cols-7 gap-3 w-full">
+        <div data-lenis-prevent className={`${styles.monthScroll} no-scrollbar`}>
+          <div className={styles.monthGrid}>
             {monthGrid.map((slot: CalendarSlot, idx: number) => (
               <DayCell 
                 key={slot.key || idx} 

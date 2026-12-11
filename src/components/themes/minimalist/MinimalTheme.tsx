@@ -1,4 +1,6 @@
 "use client";
+
+import styles from "../MobileShell.module.scss";
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./Navbar";
@@ -73,17 +75,14 @@ export default function MinimalTheme({ children, isSwipeDisabled }: MinimalTheme
     setIsScrollingVertical(false);
   };
 
-  const baseBg = "bg-theme-bg";
-
   return (
     <div
-      className={`h-full w-full ${baseBg} flex flex-col overflow-hidden relative`}
+      className={styles.minimalist} data-theme-surface
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      style={{ transform: "translateZ(0)", touchAction: "pan-y" }}
     >
-      <div className="flex-1 relative">
+      <div className={styles.content}>
         {children}
       </div>
 
@@ -94,7 +93,7 @@ export default function MinimalTheme({ children, isSwipeDisabled }: MinimalTheme
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
             transition={{ duration: 0.6, ease: BEZIER }}
-            className="absolute bottom-0 left-0 w-full z-50 bg-theme-bg"
+            className={styles.minimalistNavigation} data-theme-surface
           >
             <Navbar />
           </motion.div>

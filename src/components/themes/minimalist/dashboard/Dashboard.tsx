@@ -1,4 +1,6 @@
 "use client";
+import Emoji from "@/components/shared/emoji/Emoji";
+import styles from "@/components/shared/academic/Dashboard.module.scss";
 import React, { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
@@ -349,9 +351,9 @@ export default function Dashboard({
   if (!mounted) return null;
 
   return (
-    <div className={`relative w-full h-full ${bgClass} overflow-hidden`}>
+    <div className={`${styles.mobile} ${bgClass}`} data-academic-page="dashboard">
       <div 
-        className="absolute inset-0 overflow-y-auto no-scrollbar"
+        className={`${styles.dashboardScroll} no-scrollbar`}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -416,7 +418,7 @@ export default function Dashboard({
                 variants={delayedItemVariants}
                 className="w-full status-bg-safe status-border-safe border-[1.5px] rounded-[16px] p-3 mb-4 flex items-center gap-3 shrink-0"
               >
-                <span className="text-xl">🌴</span>
+                <Emoji className="text-xl">🌴</Emoji>
                 <span
                   className="text-[13px] font-bold status-text-safe lowercase tracking-wide"
                   style={{ fontFamily: "var(--font-afacad), sans-serif" }}
@@ -431,7 +433,7 @@ export default function Dashboard({
                 variants={delayedItemVariants}
                 className="w-full status-bg-safe status-border-safe border-[1.5px] rounded-[16px] p-3 mb-4 flex items-center gap-3 shrink-0"
               >
-                <span className="text-xl">😉</span>
+                <Emoji className="text-xl">😉</Emoji>
                 <span
                   className="text-[13px] font-bold status-text-safe lowercase tracking-wide"
                   style={{ fontFamily: "var(--font-afacad), sans-serif" }}

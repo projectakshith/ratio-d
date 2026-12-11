@@ -1,4 +1,6 @@
 "use client";
+
+import ThemeOption from "@/components/shared/theme-picker/ThemeOption";
 import React, { useState, useEffect } from "react";
 import { ReactLenis } from "lenis/react";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
@@ -626,35 +628,16 @@ export default function DesktopSettings() {
                     Default Presets
                   </p>
                   <div className="grid grid-cols-1 gap-2 max-w-lg">
-                    {defaultThemes.map((ct) => {
-                      const isActive = colorTheme === ct.id;
-                      return (
-                        <button
-                          key={ct.id}
-                          aria-pressed={isActive}
-                          onClick={() => handleThemeSelect(ct.id === "brutalist" ? "brutalist" : "minimalist", ct.id)}
-                          className={`w-full relative flex items-center gap-4 p-3.5 rounded-[18px] border-[1.5px] transition-all hover:scale-[1.01] active:scale-[0.99] ${
-                            isActive
-                              ? "border-theme-highlight bg-theme-highlight/10"
-                              : "border-theme-border bg-theme-surface/40 hover:bg-theme-surface/70"
-                          }`}
-                        >
-                          <div className="flex gap-1.5 shrink-0">
-                            {ct.swatches.map((s, i) => <div key={i} className="w-5 h-5 rounded-full border border-black/10 shadow-sm" style={{ backgroundColor: s }} />)}
-                          </div>
-                          <div className="flex flex-col items-start min-w-0 flex-1 text-left">
-                            <span className={`text-[13px] font-bold leading-tight ${isActive ? "text-theme-highlight" : "text-theme-text"}`}>
-                              {ct.name}{ct.id !== "brutalist" ? " (minimalist)" : ""}
-                            </span>
-                            <span className="text-[11px] text-theme-muted mt-0.5">{ct.description}</span>
-                          </div>
-                          <span className="text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 bg-theme-emphasis text-theme-bg">
-                            {ct.isDark ? "dark" : "light"}
-                          </span>
-                          {isActive && <Check size={15} strokeWidth={3} className="text-theme-highlight shrink-0" />}
-                        </button>
-                      );
-                    })}
+                    {defaultThemes.map((ct) => (
+                      <ThemeOption
+                        key={ct.id}
+                        theme={ct}
+                        variant="desktop"
+                        selected={colorTheme === ct.id}
+                        label={ct.id === "brutalist" ? ct.name : `${ct.name} (minimalist)`}
+                        onSelect={() => handleThemeSelect(ct.id === "brutalist" ? "brutalist" : "minimalist", ct.id)}
+                      />
+                    ))}
                   </div>
                 </div>
 
@@ -666,33 +649,15 @@ export default function DesktopSettings() {
                     Named Collections
                   </p>
                   <div className="grid grid-cols-1 gap-2 max-w-lg">
-                    {namedThemes.map((ct) => {
-                      const isActive = colorTheme === ct.id;
-                      return (
-                        <button
-                          key={ct.id}
-                          aria-pressed={isActive}
-                          onClick={() => handleThemeSelect("minimalist", ct.id)}
-                          className={`w-full relative flex items-center gap-4 p-3.5 rounded-[18px] border-[1.5px] transition-all hover:scale-[1.01] active:scale-[0.99] ${
-                            isActive
-                              ? "border-theme-highlight bg-theme-highlight/10"
-                              : "border-theme-border bg-theme-surface/40 hover:bg-theme-surface/70"
-                          }`}
-                        >
-                          <div className="flex gap-1.5 shrink-0">
-                            {ct.swatches.map((s, i) => <div key={i} className="w-5 h-5 rounded-full border border-black/10 shadow-sm" style={{ backgroundColor: s }} />)}
-                          </div>
-                          <div className="flex flex-col items-start min-w-0 flex-1 text-left">
-                            <span className={`text-[13px] font-bold ${isActive ? "text-theme-highlight" : "text-theme-text"}`}>{ct.name}</span>
-                            <span className="text-[11px] text-theme-muted mt-0.5">{ct.description}</span>
-                          </div>
-                          <span className="text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full shrink-0 bg-theme-emphasis text-theme-bg">
-                            {ct.isDark ? "dark" : "light"}
-                          </span>
-                          {isActive && <Check size={15} strokeWidth={3} className="text-theme-highlight shrink-0" />}
-                        </button>
-                      );
-                    })}
+                    {namedThemes.map((ct) => (
+                      <ThemeOption
+                        key={ct.id}
+                        theme={ct}
+                        variant="desktop"
+                        selected={colorTheme === ct.id}
+                        onSelect={() => handleThemeSelect("minimalist", ct.id)}
+                      />
+                    ))}
                   </div>
                 </div>
               </ReactLenis>

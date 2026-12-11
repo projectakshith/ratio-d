@@ -1,4 +1,5 @@
 "use client";
+import styles from "@/components/shared/academic/Timetable.module.scss";
 import React, { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, User, Clock, Download, Plus, Trash2, X } from "lucide-react";
@@ -193,7 +194,7 @@ export default function Timetable({ schedule, dayOrder, data, academia }: any) {
   if (!mounted) return null;
 
   return (
-    <div className="h-screen w-full bg-[#050505] flex flex-col relative overflow-hidden font-sans">
+    <div className={styles.brutalist} data-academic-page="timetable">
       <div className="pt-16 px-8 absolute top-0 w-full z-0">
         <div className="flex flex-col text-white">
           <span

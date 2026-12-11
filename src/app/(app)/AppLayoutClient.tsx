@@ -1,4 +1,6 @@
 "use client";
+
+import styles from "./AppShell.module.scss";
 import React, { useState, useEffect, useMemo } from "react";
 import { AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
@@ -19,12 +21,12 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 const BrutalistThemeLayout = dynamic(
   () => import("@/components/themes/brutalist/BrutalistTheme"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 
 const MinimalistThemeLayout = dynamic(
   () => import("@/components/themes/minimalist/MinimalTheme"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 
 import { AppLayoutContext } from "@/context/AppLayoutContext";
@@ -74,23 +76,23 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       isSwipeDisabled,
       setIsSwipeDisabled
     }}>
-      <div className="fixed inset-0 bg-theme-bg overflow-hidden">
+      <div className={styles.shell} data-theme-surface>
         <TimetableFeatureModal />
         <PortalFeatureModal />
         <ThemeFeatureModal />
         {isMobile === false ? (
           <div
-            className="h-screen w-full flex flex-row overflow-hidden p-1.5 gap-1.5"
-            style={{ backgroundColor: 'color-mix(in srgb, var(--theme-bg), black 12%)' }}
+            className={styles.desktop}
+            data-app-layout="desktop"
           >
-            <div className="flex-1 h-full bg-theme-bg rounded-[24px] overflow-hidden border border-theme-border shadow-2xl">
+            <div className={styles.workspace} data-theme-surface>
               <SmoothScroll>{children}</SmoothScroll>
             </div>
             <CommandPalette />
             <DesktopSidebar />
           </div>
         ) : (
-          <div className="h-full w-full">
+          <div className={styles.mobile} data-app-layout={isMobile ? uiStyle : undefined}>
             {uiStyle === "brutalist" ? (
               <BrutalistThemeLayout {...sharedProps}>
                 {children}
@@ -108,7 +110,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
         <AnimatePresence>
           {isSettingsOpen && (
-            <div className="md:hidden">
+            <div className={styles.mobileSettings}>
               <SettingsPage
                 onBack={() => setIsSettingsOpen(false)}
                 onLogout={logout}

@@ -1,4 +1,7 @@
 "use client";
+
+import { ThemeSwatches } from "@/components/shared/theme-picker/ThemeOption";
+import pickerStyles from "@/components/shared/theme-picker/ThemeOption.module.scss";
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence, useDragControls } from "framer-motion";
 import { X, Check } from "lucide-react";
@@ -61,18 +64,12 @@ export default function ThemeFeatureModal() {
         aria-pressed={isActive}
         whileTap={{ scale: 0.98 }}
         onClick={() => handleSelectTheme(t.id)}
-        className={`w-full py-5 px-5 min-h-[76px] rounded-[22px] border-2 transition-all duration-300 ease-out flex items-center justify-between pointer-events-auto text-left ${
-          isActive
-            ? "border-theme-highlight bg-theme-highlight/10 shadow-lg shadow-theme-highlight/5"
-            : "border-theme-border bg-theme-surface/70 hover:bg-theme-surface hover:border-theme-text/20"
-        }`}
+        className={pickerStyles.featureOption}
       >
         <div className="flex flex-col items-start gap-1 min-w-0 flex-1 pr-4">
           <div className="flex items-center gap-2">
             <span
-              className={`font-black text-[16px] lowercase tracking-tight leading-tight transition-colors duration-300 ${
-                isActive ? "text-theme-highlight" : "text-theme-text"
-              }`}
+              className={pickerStyles.featureTitle}
               style={{ fontFamily: "var(--font-montserrat)" }}
             >
               {displayName}
@@ -91,17 +88,7 @@ export default function ThemeFeatureModal() {
           </span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex gap-1.5 bg-black/20 p-2 rounded-full border border-white/5">
-            {t.swatches.map((s: string, i: number) => (
-              <div
-                key={i}
-                className="w-4 h-4 rounded-full border border-black/20 shadow-sm"
-                style={{ backgroundColor: s }}
-              />
-            ))}
-          </div>
-        </div>
+        <ThemeSwatches colors={t.swatches} variant="feature" />
       </motion.button>
     );
   };

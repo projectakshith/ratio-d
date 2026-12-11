@@ -1,4 +1,6 @@
 "use client";
+
+import styles from "../MobileShell.module.scss";
 import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { BottomNav } from "./BottomNav";
@@ -64,11 +66,10 @@ export default function BrutalistTheme({ children, isSwipeDisabled }: BrutalistT
 
   return (
     <div 
-      className="h-[100dvh] w-full bg-black relative overflow-hidden"
+      className={styles.brutalist}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      style={{ touchAction: "pan-y" }}
     >
       <LayoutGroup>
         <AnimatePresence mode="popLayout">
@@ -78,7 +79,7 @@ export default function BrutalistTheme({ children, isSwipeDisabled }: BrutalistT
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="absolute top-0 left-0 w-full h-full bg-[#050505]"
+            className={styles.brutalistScreen}
           >
             {children}
           </motion.div>
@@ -86,8 +87,8 @@ export default function BrutalistTheme({ children, isSwipeDisabled }: BrutalistT
       </LayoutGroup>
 
       {!isLoading && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 pointer-events-none">
-          <div className="pointer-events-auto">
+        <div className={styles.brutalistNavigation}>
+          <div>
             <BottomNav />
           </div>
         </div>

@@ -16,6 +16,13 @@ const withPWA = withPWAInit({
   workboxOptions: {
     skipWaiting: false,
     clientsClaim: true,
+    // Keep next-pwa's default exclusions and fetch emoji subsets only when needed.
+    exclude: [
+      /\/_next\/static\/.*(?<!\.p)\.woff2/,
+      /\.map$/,
+      /^manifest.*\.js$/,
+      /noto-color-emoji-.*\.woff2?$/,
+    ],
     runtimeCaching: [
       {
         urlPattern: ({ request }) => request.mode === 'navigate',

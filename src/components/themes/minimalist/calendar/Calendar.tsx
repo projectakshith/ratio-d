@@ -1,4 +1,5 @@
 "use client";
+import styles from "@/components/shared/academic/Calendar.module.scss";
 import React, { useState, useEffect, memo, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
@@ -188,13 +189,14 @@ const Calendar = ({ data, academia }: any) => {
   return (
     <>
       <div
-        className="absolute inset-0 bg-theme-bg overflow-hidden flex flex-col"
+        className={styles.mobile} data-theme-surface
+        data-academic-page="calendar"
       >
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="h-full w-full overflow-y-auto no-scrollbar px-5 pt-8 pb-[100px] flex flex-col gap-6 relative z-10"
+          className={`${styles.mobileScroll} no-scrollbar`}
         >
           <motion.div
             variants={itemVariants}
@@ -274,7 +276,7 @@ const Calendar = ({ data, academia }: any) => {
                     Haptics.light();
                     handlePrevMonth();
                   }}
-                  className="w-10 h-10 bg-theme-card rounded-full flex items-center justify-center text-theme-text transition-all"
+                  className={styles.mobileMonthButton} data-theme-surface
                 >
                   <ChevronLeft size={20} strokeWidth={2.5} />
                 </button>
@@ -294,7 +296,7 @@ const Calendar = ({ data, academia }: any) => {
                     Haptics.light();
                     handleNextMonth();
                   }}
-                  className="w-10 h-10 bg-theme-card rounded-full flex items-center justify-center text-theme-text transition-all"
+                  className={styles.mobileMonthButton} data-theme-surface
                 >
                   <ChevronRight size={20} strokeWidth={2.5} />
                 </button>

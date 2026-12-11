@@ -1,4 +1,6 @@
 "use client";
+
+import styles from "../AppShell.module.scss";
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import { useApp } from "@/context/AppContext";
@@ -6,15 +8,15 @@ import { useTheme } from "@/context/ThemeContext";
 
 const DashboardMinimalist = dynamic(
   () => import("@/components/themes/minimalist/dashboard/Dashboard"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 const DashboardBrutalist = dynamic(
   () => import("@/components/themes/brutalist/dashboard/Dashboard"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 const DesktopDashboard = dynamic(
   () => import("@/components/desktop/dashboard/Dashboard"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 
 import { useAcademiaData } from "@/hooks/useAcademiaData";
@@ -30,7 +32,7 @@ export default function DashboardPage() {
   const isMobile = useIsMobile();
 
   if (isMobile === undefined) {
-    return <div className="h-full w-full bg-theme-bg" />;
+    return <div className={styles.placeholder} data-theme-surface />;
   }
 
   if (!isMobile) {

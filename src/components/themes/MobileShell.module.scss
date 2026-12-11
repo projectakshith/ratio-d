@@ -1,0 +1,54 @@
+.minimalist,
+.brutalist {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.minimalist {
+  display: flex;
+  flex-direction: column;
+  transform: translateZ(0);
+  background: var(--theme-bg);
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.minimalistNavigation {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--theme-bg);
+}
+
+.brutalist {
+  height: 100dvh;
+  background: #000;
+}
+
+.brutalistScreen {
+  position: absolute;
+  inset: 0;
+  background: #050505;
+}
+
+.brutalistNavigation {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom);
+  pointer-events: none;
+
+  > div { pointer-events: auto; }
+}

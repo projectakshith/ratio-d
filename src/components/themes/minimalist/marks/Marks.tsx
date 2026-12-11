@@ -1,4 +1,5 @@
 "use client";
+import Emoji from "@/components/shared/emoji/Emoji";
 import React, { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Calculator, ChevronRight, Loader } from "lucide-react";
@@ -295,7 +296,7 @@ export default function Marks({
               variants={itemVariants}
               className="w-full flex-1 flex flex-col items-center justify-center p-8 text-center min-h-[450px]"
             >
-              <div className="text-6xl mb-6 animate-bounce">🦖</div>
+              <div className="text-6xl mb-6 animate-bounce"><Emoji>🦖</Emoji></div>
               <h3 
                 className="text-xl font-black uppercase tracking-widest text-theme-text mb-2 animate-pulse" 
                 style={{ fontFamily: "var(--font-montserrat)" }}

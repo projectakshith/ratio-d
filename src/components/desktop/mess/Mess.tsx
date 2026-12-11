@@ -1,5 +1,6 @@
 "use client";
 
+import Emoji from "@/components/shared/emoji/Emoji";
 import React, { useState, useMemo } from "react";
 import { MEAL_TIMINGS, WEEKLY_MENU } from "@/data/messMenu";
 import { DayOfWeek, MealType } from "@/types/mess";
@@ -253,7 +254,7 @@ export function MessMobileView({ onClose, isModal = false }: MessContentProps) {
           className="text-[11px] font-bold text-theme-muted whitespace-nowrap"
           style={{ fontFamily: "var(--font-afacad), sans-serif" }}
         >
-          ⏰ {timing?.label || `${timing?.start} – ${timing?.end}`}
+          <Emoji>⏰</Emoji> {timing?.label || `${timing?.start} – ${timing?.end}`}
         </span>
       </div>
 
@@ -300,9 +301,7 @@ export function MessMobileView({ onClose, isModal = false }: MessContentProps) {
                         borderTop: "1px solid color-mix(in srgb, var(--theme-text) 6%, transparent)",
                       }}
                     >
-                      <span className="text-xl leading-none select-none shrink-0">
-                        {getFoodEmoji(item)}
-                      </span>
+                      <Emoji className="text-xl leading-none select-none shrink-0">{getFoodEmoji(item)}</Emoji>
                       <span
                         className="text-[15px] font-bold text-theme-text lowercase leading-snug truncate"
                         style={{ fontFamily: "var(--font-afacad), sans-serif" }}
@@ -515,7 +514,7 @@ export function MessDesktopView({ onClose, isModal = false }: MessContentProps) 
                   className="text-[11px] font-bold text-theme-muted"
                   style={{ fontFamily: "var(--font-afacad), sans-serif" }}
                 >
-                  ⏰ {timing?.label || `${timing?.start} – ${timing?.end}`}
+                  <Emoji>⏰</Emoji> {timing?.label || `${timing?.start} – ${timing?.end}`}
                 </span>
               </div>
 
@@ -558,9 +557,7 @@ export function MessDesktopView({ onClose, isModal = false }: MessContentProps) 
                                 : undefined
                             }
                           >
-                            <span className="text-base leading-none select-none shrink-0">
-                              {getFoodEmoji(item)}
-                            </span>
+                            <Emoji className="text-base leading-none select-none shrink-0">{getFoodEmoji(item)}</Emoji>
                             <span
                               className="text-[13px] font-bold text-theme-text lowercase truncate"
                               style={{ fontFamily: "var(--font-afacad), sans-serif" }}

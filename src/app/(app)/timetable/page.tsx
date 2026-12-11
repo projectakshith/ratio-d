@@ -1,4 +1,6 @@
 "use client";
+
+import styles from "../AppShell.module.scss";
 import React from "react";
 import dynamic from "next/dynamic";
 import { useApp } from "@/context/AppContext";
@@ -8,15 +10,15 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 const TimetableMinimalist = dynamic(
   () => import("@/components/themes/minimalist/timetable/Timetable"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 const TimetableBrutalist = dynamic(
   () => import("@/components/themes/brutalist/timetable/Timetable"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 const DesktopTimetable = dynamic(
   () => import("@/components/desktop/timetable/Timetable"),
-  { loading: () => <div className="h-full w-full bg-theme-bg" /> }
+  { loading: () => <div className={styles.placeholder} data-theme-surface /> }
 );
 
 export default function TimetablePage() {
@@ -25,7 +27,7 @@ export default function TimetablePage() {
   const academia = useAcademiaData(userData as any);
   const isMobile = useIsMobile();
 
-  if (isMobile === undefined) return <div className="h-full w-full bg-theme-bg" />;
+  if (isMobile === undefined) return <div className={styles.placeholder} data-theme-surface />;
 
   if (!isMobile) {
     return <DesktopTimetable />;

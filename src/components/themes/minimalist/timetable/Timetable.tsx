@@ -1,4 +1,6 @@
 "use client";
+import Emoji from "@/components/shared/emoji/Emoji";
+import styles from "@/components/shared/academic/Timetable.module.scss";
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -273,20 +275,20 @@ export default function Timetable({
 
   return (
     <>
-      <div className={`absolute inset-0 ${bgClass}`}>
+      <div className={`${styles.mobile} ${bgClass}`} data-academic-page="timetable">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="show"
           ref={scrollContainerRef}
-          className="h-full w-full overflow-y-auto no-scrollbar px-6 pt-10 pb-[280px] flex flex-col relative z-10"
+          className={`${styles.mobileScroll} no-scrollbar`}
         >
           {isHoliday && (
             <motion.div
               variants={itemVariants}
               className="w-full status-bg-safe status-border-safe border-[1.5px] rounded-[16px] p-3 mb-6 flex items-center justify-center gap-2 shrink-0"
             >
-              <span className="text-xl">🌴</span>
+              <Emoji className="text-xl">🌴</Emoji>
               <span
                 className="text-[13px] font-bold status-text-safe lowercase tracking-wide"
                 style={{ fontFamily: "'Afacad', sans-serif" }}

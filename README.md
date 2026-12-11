@@ -84,6 +84,10 @@ the worker sits between the frontend and all backends. it adds a cryptographic s
 | pwa | Workbox via `@ducanh2912/next-pwa` |
 | auth | Web Crypto API, AES-GCM, IndexedDB |
 
+## branch status
+
+`tailwind-trimming` is a work in progress. The main web app is moving repeated Tailwind styles into SCSS modules, starting with theme pickers, the shell, dashboard, timetable, and calendar. Apple-sized and 1920×1200 viewport checks cover the first batch. In-app emoji use the bundled Noto Color Emoji font.
+
 ---
 
 ## project structure

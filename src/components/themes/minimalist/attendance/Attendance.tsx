@@ -1,4 +1,5 @@
 "use client";
+import Emoji from "@/components/shared/emoji/Emoji";
 import React, { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Calculator, X, ChevronRight as ChevronRightIcon, Loader } from "lucide-react";
@@ -295,7 +296,7 @@ export default function Attendance({
               variants={itemVariants}
               className="w-full flex-1 flex flex-col items-center justify-center p-8 text-center min-h-[450px]"
             >
-              <div className="text-6xl mb-6 animate-bounce">🦖</div>
+              <div className="text-6xl mb-6 animate-bounce"><Emoji>🦖</Emoji></div>
               <h3 
                 className="text-xl font-black uppercase tracking-widest mb-2" 
                 style={{ fontFamily: "var(--font-montserrat)", color: "#FF4D4D" }}
